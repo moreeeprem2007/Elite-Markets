@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Markets | Professional Trading Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#050505',
+                        card: '#121212',
+                        accent: '#00ff9d', /* Neon Green */
+                        gold: '#d4af37',   /* Soft Gold */
+                        glass: 'rgba(255, 255, 255, 0.05)',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ff9d;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.1);
+            background: linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+        }
+
+        /* Chart Background Animation */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-dark text-gray-200">
+
+    <nav class="fixed w-full z-50 glass-panel border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter text-white">
+                ELITE<span class="text-accent">MARKETS</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-semibold text-gray-400">
+                <a href="#markets" class="hover:text-white transition">MARKETS</a>
+                <a href="#team" class="hover:text-white transition">EXPERTS</a>
+                <a href="#about" class="hover:text-white transition">ABOUT</a>
+                <a href="https://t.me/WealthGainers" target="_blank" class="hover:text-white transition">JOIN</a>
+            </div>
+            <a href="https://t.me/WealthGainers" target="_blank" class="px-5 py-2 bg-white text-black font-bold text-sm rounded hover:bg-accent hover:text-black transition duration-300">
+                CLIENT ACCESS
+            </a>
+        </div>
+    </nav>
+
+    <header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-grid">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-accent opacity-10 blur-[120px] rounded-full"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-900 opacity-20 blur-[120px] rounded-full"></div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <div class="inline-block px-3 py-1 mb-6 border border-accent/30 rounded-full bg-accent/5 text-accent text-xs font-bold tracking-widest uppercase">
+                Institutional Grade Analysis
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                Professional Trading.<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-gray-200 via-gray-400 to-gray-600">Real Market Logic.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
+                Join a team of Crypto & Global Market Experts delivering high-quality analysis based on Smart Money Concepts and pure price action.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="https://t.me/WealthGainers" target="_blank" class="px-8 py-4 bg-accent text-black font-bold text-lg rounded shadow-[0_0_20px_rgba(0,255,157,0.3)] hover:shadow-[0_0_40px_rgba(0,255,157,0.5)] transition duration-300">
+                    Join Our Telegram
+                </a>
+                <a href="#markets" class="px-8 py-4 border border-gray-600 text-white font-bold text-lg rounded hover:border-white hover:bg-white/5 transition duration-300">
+                    View Live Charts
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-gray-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </header>
+
+    <div class="w-full h-12 bg-black border-y border-gray-800">
+        <div class="tradingview-widget-container">
+            <div class="tradingview-widget-container__widget"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+            {
+            "symbols": [
+                { "proName": "BITSTAMP:BTCUSD", "title": "Bitcoin" },
+                { "proName": "BITSTAMP:ETHUSD", "title": "Ethereum" },
+                { "proName": "BINANCE:SOLUSDT", "title": "Solana" },
+                { "proName": "BITSTAMP:XRPUSD", "title": "XRP" },
+                { "proName": "OANDA:XAUUSD", "title": "Gold" }
+            ],
+            "showSymbolLogo": true,
+            "colorTheme": "dark",
+            "isTransparent": true,
+            "displayMode": "adaptive",
+            "locale": "en"
+            }
+            </script>
+        </div>
+    </div>
+
+    <section id="markets" class="py-20 bg-dark relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-12 flex justify-between items-end">
+                <div>
+                    <h2 class="text-3xl font-bold text-white mb-2">Live Market Structure</h2>
+                    <p class="text-gray-400">Real-time institutional price action.</p>
+                </div>
+                <div class="hidden md:block text-accent font-mono text-sm">
+                    ● SYSTEM STATUS: ONLINE
+                </div>
+            </div>
+
+            <div class="w-full h-[600px] border border-gray-800 rounded-lg overflow-hidden shadow-2xl">
+                <div class="tradingview-widget-container" style="height:100%;width:100%">
+                    <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+                    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+                    {
+                    "autosize": true,
+                    "symbol": "BITSTAMP:BTCUSD",
+                    "interval": "60",
+                    "timezone": "Etc/UTC",
+                    "theme": "dark",
+                    "style": "1",
+                    "locale": "en",
+                    "enable_publishing": false,
+                    "withdateranges": true,
+                    "hide_side_toolbar": false,
+                    "allow_symbol_change": true,
+                    "details": true,
+                    "calendar": false,
+                    "support_host": "https://www.tradingview.com"
+                    }
+                    </script>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                <div class="h-64 border border-gray-800 rounded bg-card p-2">
+                     <div class="tradingview-widget-container" style="height:100%;width:100%">
+                        <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+                        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+                        {
+                        "symbol": "BITSTAMP:ETHUSD",
+                        "width": "100%",
+                        "height": "100%",
+                        "locale": "en",
+                        "dateRange": "12M",
+                        "colorTheme": "dark",
+                        "isTransparent": true,
+                        "autosize": true,
+                        "largeChartUrl": ""
+                        }
+                        </script>
+                    </div>
+                </div>
+                <div class="h-64 border border-gray-800 rounded bg-card p-2">
+                    <div class="tradingview-widget-container" style="height:100%;width:100%">
+                        <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+                        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+                        {
+                        "symbol": "OANDA:XAUUSD",
+                        "width": "100%",
+                        "height": "100%",
+                        "locale": "en",
+                        "dateRange": "12M",
+                        "colorTheme": "dark",
+                        "isTransparent": true,
+                        "autosize": true,
+                        "largeChartUrl": ""
+                        }
+                        </script>
+                    </div>
+                </div>
+                <div class="h-64 border border-gray-800 rounded bg-card p-2">
+                    <div class="tradingview-widget-container" style="height:100%;width:100%">
+                        <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+                        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+                        {
+                        "symbol": "BINANCE:SOLUSDT",
+                        "width": "100%",
+                        "height": "100%",
+                        "locale": "en",
+                        "dateRange": "12M",
+                        "colorTheme": "dark",
+                        "isTransparent": true,
+                        "autosize": true,
+                        "largeChartUrl": ""
+                        }
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="py-24 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-full h-full bg-gradient-to-b from-dark via-gray-900 to-dark opacity-50 z-0"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">The <span class="text-gold">Expert Team</span></h2>
+                <p class="text-gray-400">Institutional experience. Precision execution.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <a href="https://t.me/TheBoyWhoLovedOnce" target="_blank" class="block">
+                    <div class="glass-card p-8 rounded-xl text-center group h-full">
+                        <img src="https://cdn5.telesco.pe/file/vHGJPhLQdWPbjI9e0ALaUp10BrVldtWUEcjSUsisbSdlIxBhEQi4KrAJRB8h1-MwhjOsApw3kwuaFJA1N2QKWMPSn5sEMhynvTojh9Eqeh-FmhAuutWsafJU_XnCC8fVLoEjUAJn_mIuO_0FO3BQEhCxQsSTNIO63XYxgpU_z5JHtJJeXb_diSzYmKdYW_OKti2WgDf_vIL9LFpTs6KO_W_1PtJiFsYKxFaKvm7zKFHp-zC8GIL3vsOAdqekkoEz6OoSGFCNcXUz_DaOBEfiSAV5ync61qIYS132400kTcyEYGvdquJv5I5IY-P2NeBxJyOXvRY3xUHWQwd-_c3Juw.jpgauto=format&fit=crop&w=200&h=200" 
+                             alt="Sundaram Thakur" 
+                             class="w-24 h-24 mx-auto rounded-full border-2 border-accent mb-6 object-cover shadow-lg group-hover:shadow-accent/50 transition">
+                        <h3 class="text-xl font-bold text-white mb-1">Sundaram Thakur</h3>
+                        <p class="text-xs text-accent uppercase tracking-widest mb-4">Lead Strategist</p>
+                        <div class="h-px w-10 bg-gray-700 mx-auto mb-4"></div>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Crypto & Market Structure Strategist. Expert in macro-economic trends.
+                        </p>
+                    </div>
+                </a>
+
+                <a href="https://t.me/AaronSimmons67" target="_blank" class="block">
+                    <div class="glass-card p-8 rounded-xl text-center group h-full">
+                        <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=200&h=200" 
+                             alt="Sonu Mishra" 
+                             class="w-24 h-24 mx-auto rounded-full border-2 border-gold mb-6 object-cover shadow-lg group-hover:shadow-gold/50 transition">
+                        <h3 class="text-xl font-bold text-white mb-1">Sonu Mishra</h3>
+                        <p class="text-xs text-gold uppercase tracking-widest mb-4">SMC Specialist</p>
+                        <div class="h-px w-10 bg-gray-700 mx-auto mb-4"></div>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Master of Smart Money Concepts and Price Action. Liquidity specialist.
+                        </p>
+                    </div>
+                </a>
+
+                <a href="https://t.me/Moreeprem" target="_blank" class="block">
+                    <div class="glass-card p-8 rounded-xl text-center group h-full">
+                        <img src="https://cdn5.telesco.pe/file/VGpV21oeMvEq8udj-KTrL9Mg1rw5LozDEjF8VUSe4I3CF05w8knBreknGtzCOvd73IJeCiqYB6Fl2EWQV2bJOSi-tQAgfyX3HX81vi3Tp4-QO6dVQM9BQtGYZ2zuIktQih0L7prvSFz3eCOiCXZwe5KvtRxKgXt0Ko3mNEw_qnRsDAbGoF7UIjeJfWK44MI1x-i1wAiKfD-0e33u55eWAkShBPYFPCBgPFGcQACJpyh-R2-82Ef682qNzK0ZEKu4Y1Nm-KckRncoNWFroFROi95x57ks3b8f3lRHa3ttaQXu1iA3mR1LNb54HQ6KpYfRDTxI7RS2z4FdJwz0lzT6gg.jpgauto=format&fit=crop&w=200&h=200" 
+                             alt="Prem More" 
+                             class="w-24 h-24 mx-auto rounded-full border-2 border-blue-500 mb-6 object-cover shadow-lg group-hover:shadow-blue-500/50 transition">
+                        <h3 class="text-xl font-bold text-white mb-1">Prem More</h3>
+                        <p class="text-xs text-blue-500 uppercase tracking-widest mb-4">Risk Manager</p>
+                        <div class="h-px w-10 bg-gray-700 mx-auto mb-4"></div>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Focused on capital preservation, risk-to-reward ratios & psychology.
+                        </p>
+                    </div>
+                </a>
+
+                <a href="https://t.me/ayyush93" target="_blank" class="block">
+                    <div class="glass-card p-8 rounded-xl text-center group h-full">
+                        <img src="https://cdn5.telesco.pe/file/aCgIq5q7reLHIdOtXvD2MJv51cnxiC2R7U0ERg2zYj2sZnrRAWft6I1_uT1ytSS08z6uRdywwdzU6UXMNVCZt7vqG-JHtx0R1rLfay4PTmNWKvp-FS_PCbv_dvNfr3G7MQ_rLaBuWsWJ2TYFVZ4endBlyYn8deLzZvgwwvf4wMuPlaIYrs2o7ociyp1Thm8ns6rJ26q4Y872cA6Q0_WO6k6oCOQShy5FMeCSuhFYoLI5AnEFmvvKeBIUPsNA0iv42cCGRXdaYFRpMhsz4vf51O9F7_4GrqDsyljY8tKWKFhR2EapTZZcrm51Yr2dHA6EqavMGoiuRoWhy1Ifoa7mjg.jpgauto=format&fit=crop&w=200&h=200" 
+                             alt="Ayush Gupta" 
+                             class="w-24 h-24 mx-auto rounded-full border-2 border-purple-500 mb-6 object-cover shadow-lg group-hover:shadow-purple-500/50 transition">
+                        <h3 class="text-xl font-bold text-white mb-1">Ayush Gupta</h3>
+                        <p class="text-xs text-purple-500 uppercase tracking-widest mb-4">Intraday Trader</p>
+                        <div class="h-px w-10 bg-gray-700 mx-auto mb-4"></div>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Specialist in high-frequency scalping for Crypto & Indices.
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-card">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="text-3xl font-bold mb-6">What We Provide</h2>
+                <div class="space-y-6">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 rounded bg-gray-800 flex items-center justify-center text-accent">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-xl font-semibold text-white">Market Structure Analysis</h4>
+                            <p class="text-gray-400 text-sm mt-1">Deep dives into BOS, CHoCH, and Liquidity zones.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 rounded bg-gray-800 flex items-center justify-center text-gold">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-xl font-semibold text-white">Trade Planning & Risk Control</h4>
+                            <p class="text-gray-400 text-sm mt-1">We prioritize capital protection over reckless gambling.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 rounded bg-gray-800 flex items-center justify-center text-white">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-xl font-semibold text-white">Educational Content</h4>
+                            <p class="text-gray-400 text-sm mt-1">Learn the "Why" behind every move, not just the "What".</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="about" class="bg-dark border border-gray-800 p-8 rounded-2xl relative">
+                <div class="absolute -top-4 -right-4 w-20 h-20 bg-accent rounded-full opacity-10 blur-xl"></div>
+                <h3 class="text-2xl font-bold mb-4">Why Traders Trust Us</h3>
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                    We are a serious trading & analysis group. We do not sell dreams of overnight wealth. Our focus is on consistency, discipline, and understanding real market mechanics.
+                </p>
+                <ul class="space-y-3 text-sm text-gray-300">
+                    <li class="flex items-center"><span class="text-accent mr-2">✓</span> Experienced Analysts</li>
+                    <li class="flex items-center"><span class="text-accent mr-2">✓</span> Transparent Approach</li>
+                    <li class="flex items-center"><span class="text-accent mr-2">✓</span> Long-Term Mindset</li>
+                    <li class="flex items-center"><span class="text-accent mr-2">✓</span> No Fake Promises</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 bg-dark relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-accent to-transparent opacity-5"></div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <h2 class="text-4xl font-bold mb-6">Ready to Trade with Clarity?</h2>
+            <p class="text-xl text-gray-400 mb-10">Join our community and get access to expert market insights today.</p>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <a href="https://t.me/WealthGainers" target="_blank" class="flex items-center justify-center px-8 py-4 bg-[#229ED9] hover:bg-[#1a8bbf] text-white font-bold rounded transition transform hover:-translate-y-1">
+                    <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.94z"/></svg>
+                    Join Telegram
+                </a>
+                <form class="flex flex-col md:flex-row gap-2">
+                    <input type="email" placeholder="Enter your email" class="px-6 py-4 bg-gray-900 border border-gray-700 text-white rounded focus:outline-none focus:border-accent w-full md:w-64">
+                    <button class="px-6 py-4 bg-white text-black font-bold rounded hover:bg-gray-200 transition">
+                        Contact Us
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black py-12 border-t border-gray-900 text-sm text-gray-500">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <span class="text-white font-bold text-lg">ELITE<span class="text-accent">MARKETS</span></span>
+                <p class="mt-2">© 2024 Elite Markets. All rights reserved.</p>
+            </div>
+            
+            <div class="text-center md:text-right max-w-lg">
+                <p class="mb-2 font-semibold text-gray-400">Disclaimer</p>
+                <p class="leading-relaxed text-xs">
+                    Trading involves significant risk. Past performance does not guarantee future results. The content provided is for educational and informational purposes only and should not be construed as financial advice.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
